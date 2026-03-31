@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import businessConfig from "@/config/business";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import { getAllPosts } from "@/lib/blog";
 import Card, { CardBody } from "@/components/ui/Card";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -14,7 +15,19 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <section className="py-16 md:py-24">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", url: "/" },
+              { name: "Blog", url: "/blog" },
+            ])
+          ),
+        }}
+      />
+      <section className="py-16 md:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Blog"
@@ -68,5 +81,6 @@ export default function BlogPage() {
         )}
       </div>
     </section>
+    </>
   );
 }

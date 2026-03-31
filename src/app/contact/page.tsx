@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import businessConfig from "@/config/business";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import ContactForm from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
@@ -12,7 +13,19 @@ export default function ContactPage() {
   const phoneHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
 
   return (
-    <section className="py-16 md:py-24">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", url: "/" },
+              { name: "Contact Us", url: "/contact" },
+            ])
+          ),
+        }}
+      />
+      <section className="py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Page heading */}
         <div className="text-center mb-12">
@@ -131,5 +144,6 @@ export default function ContactPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

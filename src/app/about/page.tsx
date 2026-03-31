@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import businessConfig from "@/config/business";
+import { breadcrumbJsonLd } from "@/lib/json-ld";
 import Card, { CardBody } from "@/components/ui/Card";
 import SectionHeading from "@/components/ui/SectionHeading";
 import CTASection from "@/components/home/CTASection";
@@ -13,6 +14,17 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", url: "/" },
+              { name: "About Us", url: "/about" },
+            ])
+          ),
+        }}
+      />
       {/* Story Section */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

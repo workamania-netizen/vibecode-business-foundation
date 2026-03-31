@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import businessConfig from "@/config/business";
+import { serviceJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import Button from "@/components/ui/Button";
 
 interface PageProps {
@@ -36,6 +37,23 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(service)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", url: "/" },
+              { name: "Services", url: "/services" },
+              { name: service.name, url: `/services/${service.slug}` },
+            ])
+          ),
+        }}
+      />
+
       {/* Breadcrumb */}
       <nav className="bg-light border-b border-gray-200" aria-label="Breadcrumb">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

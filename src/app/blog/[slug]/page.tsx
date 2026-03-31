@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { getAllSlugs, getPostBySlug } from "@/lib/blog";
+import { blogPostingJsonLd, breadcrumbJsonLd } from "@/lib/json-ld";
 import businessConfig from "@/config/business";
 
 interface PageProps {
@@ -47,6 +48,23 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingJsonLd(post)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(
+            breadcrumbJsonLd([
+              { name: "Home", url: "/" },
+              { name: "Blog", url: "/blog" },
+              { name: post.title, url: `/blog/${post.slug}` },
+            ])
+          ),
+        }}
+      />
+
       {/* Breadcrumb */}
       <nav className="bg-light border-b border-gray-200" aria-label="Breadcrumb">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

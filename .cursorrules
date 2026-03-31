@@ -1,0 +1,68 @@
+# Cursor Rules — Vibecode Business Foundation
+
+## What This Project Is
+
+A small business website template (Next.js 15 + TypeScript + Tailwind CSS v4). All business data lives in one config file: `src/config/business.ts`. Pages read from it. Change the config, the whole site updates.
+
+Currently configured as an HVAC company in Martinsburg, WV.
+
+## The Config File Is Everything
+
+`src/config/business.ts` is the single source of truth. It contains:
+- Business name, phone, email, address, geo coordinates
+- Business hours
+- Theme colors (drive CSS custom properties site-wide)
+- Services (auto-generate /services pages)
+- Team members (shown on /about)
+- Testimonials (shown on homepage)
+- SEO settings
+- Contact form settings
+
+**When the user asks to change business info, edit this file.**
+
+## Key Architecture Decisions
+
+1. **Colors**: `business.ts` colors → CSS variables on `<html>` (set in layout.tsx) → Tailwind `@theme` block in globals.css → utility classes like `bg-primary`, `text-accent`
+2. **Services**: Array in config → `/services` listing auto-generated → `/services/[slug]` detail pages via `generateStaticParams`
+3. **Blog**: MDX files in `content/blog/` with frontmatter → parsed by `src/lib/blog.ts` → rendered with `next-mdx-remote/rsc`
+4. **Contact Form**: Client component → POST to `/api/contact` → rate limiting + sanitization → Resend API (or console fallback)
+5. **SEO**: Every page exports metadata. JSON-LD schemas on key pages. Auto-generated sitemap and robots.txt.
+6. **Security**: Headers in `next.config.ts`, rate limiting in `src/lib/rate-limit.ts`, input sanitization in `src/lib/sanitize.ts`, honeypot on contact form.
+
+## File Structure
+
+```
+src/config/business.ts         # Central config (edit this!)
+src/app/layout.tsx             # Root layout + CSS variable injection
+src/app/page.tsx               # Homepage
+src/app/about/page.tsx         # About page
+src/app/services/page.tsx      # Services listing
+src/app/services/[slug]/page.tsx  # Service detail
+src/app/blog/page.tsx          # Blog listing
+src/app/blog/[slug]/page.tsx   # Blog post
+src/app/contact/page.tsx       # Contact page
+src/app/api/contact/route.ts   # Contact form API
+src/components/layout/         # Header, Footer, MobileNav
+src/components/ui/             # Button, Card, SectionHeading, StarRating
+src/components/home/           # HeroSection, ServicesPreview, TestimonialsSection, etc.
+src/components/contact/        # ContactForm
+src/lib/                       # json-ld, blog, rate-limit, sanitize
+content/blog/                  # MDX blog posts
+```
+
+## Rules
+
+- Always import business data from `src/config/business.ts` — never hardcode
+- Never add a database, auth, or CMS
+- Keep it simple — target user is non-technical
+- All pages must be mobile-responsive (375px minimum)
+- Form validation messages must be plain English ("Please enter your name")
+- New pages must export metadata for SEO
+- API keys belong in `.env.local`, never in client code
+- Don't remove security headers from `next.config.ts`
+
+## Commands
+
+- `npm run dev` — development server (localhost:3000)
+- `npm run build` — production build
+- `npm run lint` — lint check
