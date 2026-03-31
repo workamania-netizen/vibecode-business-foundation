@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/*
+ * CSS Custom Properties
+ * ---------------------
+ * These are set dynamically in the root layout from src/config/business.ts.
+ * You should NOT edit them here — change colors in the config file instead.
+ * They're listed below as fallbacks only.
+ */
+:root {
+  --color-primary: #1e40af;
+  --color-secondary: #0f766e;
+  --color-accent: #dc2626;
+  --color-dark: #1e293b;
+  --color-light: #f8fafc;
+}
+
+/*
+ * Tailwind v4 theme extension via CSS
+ * Map our CSS custom properties into the Tailwind theme so utility classes
+ * like bg-primary, text-secondary, border-accent work automatically.
+ */
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-light: color-mix(in srgb, var(--color-primary) 15%, white);
+  --color-primary-dark: color-mix(in srgb, var(--color-primary) 85%, black);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-light: color-mix(in srgb, var(--color-secondary) 15%, white);
+  --color-secondary-dark: color-mix(in srgb, var(--color-secondary) 85%, black);
+
+  --color-accent: var(--color-accent);
+  --color-accent-light: color-mix(in srgb, var(--color-accent) 15%, white);
+  --color-accent-dark: color-mix(in srgb, var(--color-accent) 85%, black);
+
+  --color-dark: var(--color-dark);
+  --color-light: var(--color-light);
+
+  /* System font stacks — upgrade to Google Fonts by uncommenting next/font
+     imports in layout.tsx. The CSS variables will then be set automatically. */
+  --font-sans: var(--font-body, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  --font-heading: var(--font-heading, Georgia, "Times New Roman", serif);
+}
+
+/* Base typography */
+body {
+  font-family: var(--font-body, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif);
+  color: #1e293b;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading, Georgia, "Times New Roman", serif);
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
