@@ -1,0 +1,10 @@
+/**
+ * Formats a price in cents to a display string.
+ * Example: formatPrice(1499) → "$14.99"
+ */
+export function formatPrice(cents: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(cents / 100);
+}
