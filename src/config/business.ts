@@ -102,6 +102,9 @@ export interface BusinessConfig {
     ogImage: string;
   };
 
+  // Google Maps (optional — leave empty string to show address text instead)
+  googleMapsEmbedUrl: string;
+
   // Contact Form
   contactForm: {
     recipientEmail: string;
@@ -407,6 +410,14 @@ const businessConfig: BusinessConfig = {
     siteUrl: "https://www.mountainstateheating.com",
     ogImage: "/images/og-default.svg",
   },
+
+  // -------------------------------------------------------------------------
+  // Google Maps Embed (optional)
+  // -------------------------------------------------------------------------
+  // To get this URL: go to Google Maps, search your address, click "Share",
+  // choose "Embed a map", and copy the URL from the src="" attribute.
+  // Leave as empty string to just show the address text instead.
+  googleMapsEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3074.!2d-77.9639!3d39.4562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDI3JzIyLjMiTiA3N8KwNTcnNTAuMCJX!5e0!3m2!1sen!2sus!4v1",
 
   // -------------------------------------------------------------------------
   // Contact Form Settings
